@@ -1,11 +1,16 @@
 # Fractal Lab (Web)
 
-Gerador de fractal em tempo real com várias configurações:
+Gerador de fractal em tempo real com foco em **desempenho** e **zoom infinito fluido**.
+
+## Recursos
 
 - Mandelbrot, Julia e Burning Ship.
-- Alteração instantânea de iterações, zoom, centro, raio de escape e paleta.
-- Animação com zoom infinito (in/out) e modo oscilante.
-- Parâmetros da constante de Julia e randomização de cena.
+- Mudança instantânea de iterações, zoom, centro, escape e paleta.
+- Animação de zoom infinito (in/out) + oscilação.
+- Renderização otimizada:
+  - cálculo em **Web Worker** (não trava a UI);
+  - renderização **progressiva** (preview + refinamento final);
+  - cancelamento de render antigo quando uma configuração muda.
 
 ## Como executar
 
