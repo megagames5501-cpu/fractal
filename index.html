@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fractal Lab em Tempo Real</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="controls">
+        <h1>Fractal Lab</h1>
+        <p>Fractais em tempo real com renderização otimizada para zoom infinito.</p>
+
+        <div class="control-group">
+          <label for="fractalType">Tipo de fractal</label>
+          <select id="fractalType">
+            <option value="mandelbrot">Mandelbrot</option>
+            <option value="julia">Julia</option>
+            <option value="burningShip">Burning Ship</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="control-group">
+            <label for="iter">Iterações</label>
+            <input id="iter" type="range" min="20" max="2400" value="500" />
+            <span id="iterValue">500</span>
+          </div>
+
+          <div class="control-group">
+            <label for="escape">Escape Radius</label>
+            <input id="escape" type="range" min="2" max="40" value="8" />
+            <span id="escapeValue">8</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="control-group">
+            <label for="centerX">Centro X</label>
+            <input id="centerX" type="number" step="0.0001" value="-0.5" />
+          </div>
+          <div class="control-group">
+            <label for="centerY">Centro Y</label>
+            <input id="centerY" type="number" step="0.0001" value="0" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="control-group">
+            <label for="zoom">Zoom</label>
+            <input id="zoom" type="range" min="0.2" max="1000000" step="0.2" value="1" />
+            <span id="zoomValue">1.0</span>
+          </div>
+
+          <div class="control-group">
+            <label for="hueShift">Shift de cor</label>
+            <input id="hueShift" type="range" min="0" max="360" value="210" />
+            <span id="hueShiftValue">210</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="control-group">
+            <label for="paletteScale">Escala da paleta</label>
+            <input id="paletteScale" type="range" min="1" max="40" value="12" />
+            <span id="paletteScaleValue">12</span>
+          </div>
+
+          <div class="control-group">
+            <label for="power">Potência</label>
+            <input id="power" type="range" min="2" max="6" step="0.1" value="2" />
+            <span id="powerValue">2.0</span>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Parâmetros Julia</legend>
+          <div class="row">
+            <div class="control-group">
+              <label for="juliaRe">Constante Re</label>
+              <input id="juliaRe" type="number" step="0.001" value="-0.7" />
+            </div>
+            <div class="control-group">
+              <label for="juliaIm">Constante Im</label>
+              <input id="juliaIm" type="number" step="0.001" value="0.27015" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Animação</legend>
+          <div class="row animation-row">
+            <label class="toggle"><input id="animate" type="checkbox" /> Ativar</label>
+            <label class="toggle"><input id="oscillate" type="checkbox" checked /> Zoom in/out</label>
+          </div>
+          <div class="control-group">
+            <label for="speed">Velocidade</label>
+            <input id="speed" type="range" min="0.003" max="0.12" step="0.003" value="0.015" />
+            <span id="speedValue">0.015</span>
+          </div>
+          <div class="control-group">
+            <label for="zoomDirection">Direção fixa</label>
+            <select id="zoomDirection">
+              <option value="in">Zoom infinito in</option>
+              <option value="out">Zoom infinito out</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Desempenho</legend>
+          <div class="row animation-row">
+            <label class="toggle"><input id="autoOptimize" type="checkbox" checked /> Otimização automática</label>
+          </div>
+          <small id="status">Pronto</small>
+        </fieldset>
+
+        <div class="buttons">
+          <button id="reset">Resetar</button>
+          <button id="random">Randomizar</button>
+        </div>
+      </section>
+
+      <section class="viewer">
+        <canvas id="fractalCanvas"></canvas>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
